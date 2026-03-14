@@ -9,4 +9,7 @@ const requestLogger = (req, res, next) => {
 
 };
 
-module.exports = requestLogger;
+module.exports = (req, res, next) => {
+  console.log(`${req.method} ${req.url}`);
+  next();
+};

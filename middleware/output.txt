@@ -1,0 +1,46 @@
+STEP 1 — LOGIN
+
+Command:
+Invoke-RestMethod -Method POST -Uri "http://localhost:3000/auth/login" -ContentType "application/json" -Body '{"email":"aakanksha.bth24@gmail.com"}'
+
+Response:
+message        loginSessionId
+OTP sent       qm3bqwwh
+
+
+
+STEP 2 — VERIFY OTP
+
+Command:
+Invoke-RestMethod -Method POST -Uri "http://localhost:3000/auth/verify-otp" -ContentType "application/json" -Body '{"loginSessionId":"qm3bqwwh","otp":"123456"}' -SessionVariable session
+
+Response:
+message        sessionId
+OTP verified   qm3bqwwh
+
+
+
+STEP 3 — GET TOKEN
+
+Command:
+Invoke-RestMethod -Method POST -Uri "http://localhost:3000/auth/token" -WebSession $session
+
+Response:
+access_token
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+
+
+STEP 4 — ACCESS PROTECTED ROUTE
+
+Command:
+Invoke-RestMethod -Method GET -Uri "http://localhost:3000/protected" -Headers @{Authorization="Bearer TOKEN"}
+
+Response:
+{
+ "message": "Access granted",
+ "user": {
+   "email": "aakanksha.bth24@gmail.com"
+ },
+ "success_flag": "FLAG-xxxxxxxxxxxxxxxx"
+}
